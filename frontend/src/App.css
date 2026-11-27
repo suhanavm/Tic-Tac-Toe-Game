@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #1e1e2f;
+  color: #fff;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.status {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 8px;
+}
+
+.square {
+  width: 100px;
+  height: 100px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fff;
+  background: #2f2f4a;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.square:hover {
+  background: #3d3d5c;
+}
+
+.square.win {
+  background: #2e9e5b;
+}
+
+.scores {
+  display: flex;
+  gap: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buttons button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #5b5bd6;
+  color: #fff;
+  cursor: pointer;
+}
