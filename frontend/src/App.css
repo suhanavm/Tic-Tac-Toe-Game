@@ -1,8 +1,18 @@
+:root {
+  --mint: #b7d4c7;
+  --board: #1c1719;
+  --board-hover: #2b2528;
+  --navy: #2f3a63;
+  --lavender: #a58fe0;
+  --sand: #f3eee8;
+  --text: #2b2b3a;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #1e1e2f;
-  color: #fff;
+  background: #ffffff;
+  color: var(--text);
 }
 
 .app {
@@ -11,55 +21,131 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
+}
+
+h1 {
+  margin: 0;
+  letter-spacing: 2px;
+  color: var(--navy);
 }
 
 .status {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   margin: 0;
+  color: #5d5d70;
 }
 
+/* Board with navy frame */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 100px);
-  gap: 8px;
+  gap: 6px;
+  padding: 14px;
+  background: var(--navy);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(47, 58, 99, 0.25);
 }
 
 .square {
   width: 100px;
   height: 100px;
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #fff;
-  background: #2f2f4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #2a2427, var(--board));
   border: none;
-  border-radius: 12px;
+  border-radius: 4px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .square:hover {
-  background: #3d3d5c;
+  background: var(--board-hover);
 }
 
 .square.win {
-  background: #2e9e5b;
+  box-shadow: inset 0 0 0 3px var(--lavender);
 }
 
+/* Pieces */
+.piece {
+  position: relative;
+  display: block;
+}
+
+.piece.X {
+  width: 56px;
+  height: 56px;
+}
+
+.piece.X::before,
+.piece.X::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 12px;
+  background: var(--mint);
+  border-radius: 3px;
+}
+
+.piece.X::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.piece.X::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.piece.O {
+  width: 54px;
+  height: 54px;
+  box-sizing: border-box;
+  border: 12px solid var(--mint);
+  border-radius: 50%;
+}
+
+/* Scores */
 .scores {
   display: flex;
-  gap: 20px;
+  gap: 12px;
 }
 
+.scores span {
+  padding: 8px 14px;
+  background: var(--sand);
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Buttons */
 .buttons {
   display: flex;
   gap: 10px;
 }
 
 .buttons button {
-  padding: 10px 18px;
+  padding: 10px 20px;
   border: none;
   border-radius: 8px;
-  background: #5b5bd6;
+  background: var(--navy);
   color: #fff;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.buttons button:hover {
+  background: var(--lavender);
+}
+
+@media (max-width: 420px) {
+  .board {
+    grid-template-columns: repeat(3, 80px);
+  }
+  .square {
+    width: 80px;
+    height: 80px;
+  }
 }

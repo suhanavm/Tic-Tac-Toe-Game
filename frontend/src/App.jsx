@@ -90,7 +90,7 @@ export default function App() {
             className={`square ${line.includes(i) ? "win" : ""}`}
             onClick={() => handleClick(i)}
           >
-            {cell}
+                        {cell && <span className={`piece ${cell}`} />}
           </button>
         ))}
       </div>
